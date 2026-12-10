@@ -1,18 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { tokensCss } from '../../scripts/build-tokens.mjs';
 import { getMessages, locales } from '../../src/i18n';
 
-const t = JSON.parse(
-  readFileSync(
-    new URL('../../../manuscript/figures/figstyle_tokens.json', import.meta.url),
-    'utf8',
-  ),
-);
+// Sin la fuente (fuera del repo) se comprueba el CSS versionado.
+const source = new URL('../../../manuscript/figures/figstyle_tokens.json', import.meta.url);
 
 describe('tokens', () => {
   it('generan los colores de tarea exactos', () => {
-    const css = tokensCss(t);
+    const css = existsSync(source)
+      ? tokensCss(JSON.parse(readFileSync(source, 'utf8')))
+      : readFileSync(new URL('../../src/styles/tokens.generated.css', import.meta.url), 'utf8');
     expect(css).toContain('--music: #4F74FF');
     expect(css).toContain('--trivia: #FF8F2E');
     expect(css).toContain('--shared: #1FC896');
