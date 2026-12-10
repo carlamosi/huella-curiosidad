@@ -1,0 +1,10 @@
+dist
+.astro
+logs
+node_modules
+public
+.lighthouseci
+test-results
+pnpm-lock.yaml
+src/styles/tokens.generated.css
+*.md

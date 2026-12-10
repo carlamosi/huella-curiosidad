@@ -1,0 +1,115 @@
+/* Contexto de la investigación (papel). Clases con prefijo ctx: el CSS importado es global. */
+.ctx {
+  padding: 6rem var(--margin) 2rem;
+}
+.ctx__inner {
+  max-width: 78rem;
+  margin: 0 auto;
+}
+.ctx h2 {
+  max-width: 48rem;
+  margin: 0 0 var(--s-3);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ctx__lede {
+  max-width: 40rem;
+  margin: 0 0 var(--s-12);
+  font-size: 1.375rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.ctx__items {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .ctx__items {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ctx__item {
+  padding: var(--s-8);
+  border: 1px solid var(--hair);
+  border-top: 4px solid var(--ink);
+  border-radius: var(--r-xl);
+}
+.ctx__item--2 {
+  border-top-color: var(--music-edge);
+}
+.ctx__item--3 {
+  border-top-color: var(--shared-edge);
+}
+.ctx__item--4 {
+  background: var(--null);
+  border-color: transparent;
+  border-top-color: var(--ink);
+}
+.ctx__item h3 {
+  margin: 0 0 var(--s-2);
+  font-size: 1.25rem;
+}
+.ctx__item p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* Apartados didacticos: cuerpo en dos columnas cuando hay figura, y cierre "ya sabes / ahora toca". */
+.ctx--goal,
+.ctx--scanner,
+.ctx--read {
+  padding-top: 4rem;
+}
+.ctx__body {
+  display: grid;
+  gap: var(--s-8);
+  align-items: start;
+}
+.ctx__fig {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+}
+.ctx__t {
+  font: 600 13px/1 var(--font-sans, inherit);
+  fill: var(--ink);
+}
+.ctx__t--m {
+  fill: var(--music-edge);
+}
+.ctx__t--w {
+  fill: #fff;
+}
+.ctx__t--s {
+  font-weight: 400;
+  fill: var(--ink-2);
+}
+@media (min-width: 900px) {
+  .ctx__body:has(.ctx__fig) {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .ctx__body:has(.ctx__fig) .ctx__items {
+    grid-template-columns: 1fr;
+  }
+  .ctx--read .ctx__item--3 {
+    border-top-color: var(--trivia-edge);
+  }
+}
+.ctx__close {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 48rem;
+  margin: var(--s-8) 0 0;
+  padding: var(--s-4) var(--s-6);
+  border-left: 4px solid var(--ink);
+  background: var(--null);
+  border-radius: 0 var(--r-xl) var(--r-xl) 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}

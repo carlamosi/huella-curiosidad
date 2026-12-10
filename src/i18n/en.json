@@ -1,0 +1,271 @@
+{
+  "lang": "en",
+  "title": "The neurobiological curiosity signature",
+  "headline": "What happens in your brain when you want to know?",
+  "lede": "Two functional MRI pilots, music and trivia. Exploratory results.",
+  "skip": "Skip to content",
+  "switch": "Español",
+  "nav": {
+    "label": "Main",
+    "home": "Curiosity",
+    "measure": "Measure your curiosity",
+    "es": "Español",
+    "en": "English",
+    "experiment": "The experiment",
+    "brain": "What we saw",
+    "limits": "Limits",
+    "deeper": "Go deeper",
+    "context": "The context"
+  },
+  "hero": {
+    "cta": "Start with the context",
+    "music": {
+      "name": "Music",
+      "text": "You hear an excerpt and rate how curious you are about how it continues."
+    },
+    "shared": {
+      "name": "What they share",
+      "title": "What happens in the brain when it happens in both?",
+      "text": "We train on one task and test on the other."
+    },
+    "trivia": {
+      "name": "Trivia",
+      "text": "You read a question and rate how curious you are about the answer."
+    }
+  },
+  "measure": {
+    "title": "How much do you want the answer?",
+    "intro": "A question from the study. Before you learn the answer, mark how curious it makes you.",
+    "legend": "Your curiosity about this answer, from 1 to 7",
+    "low": "None",
+    "high": "A lot",
+    "spend": "Spend a token",
+    "keep": "Keep it",
+    "tokens": "Practice tokens",
+    "errorNone": "Your rating is missing. Pick a number from 1 to 7 and try again.",
+    "emptyHint": "Pick a number from 1 to 7 to decide.",
+    "spent": "You spent a token.",
+    "kept": "You kept it.",
+    "noTokens": "You have no practice tokens left. You can still rate questions and keep your tokens.",
+    "next": "Another question",
+    "private": "Nothing you mark leaves your browser.",
+    "noscript": "This screen needs JavaScript to record your decision. Without it you can pick a number but not spend or keep."
+  },
+  "footer": "No cookies, no analytics. Exploratory study, not peer reviewed.",
+  "experiment": {
+    "title": "This is what we did with each participant",
+    "lede": "A trial lasts seconds. See how the time is split in one music trial and one trivia trial.",
+    "predictLegend": "Before you look: how long does the music preview last?",
+    "predictHint": "Pick one and the answer shows on the timeline.",
+    "yes": "You got it. The music preview lasts 10 s.",
+    "no": "The music preview lasts 10 s.",
+    "music": "Music",
+    "trivia": "Trivia",
+    "preview": "Preview · 10 s",
+    "category": "2 s",
+    "question": "Question · 8 s",
+    "rate": "You rate · 4 s",
+    "token": "Token · 3 s",
+    "resolution": "Resolution",
+    "axis": "Time in seconds",
+    "scanTitle": "The scanner is a slow shutter",
+    "scanText": "An MRI scan does not film. It takes one picture of the brain after another, so a trial is measured with many pictures, not one.",
+    "doTitle": "What the person does in each stretch",
+    "doText": "They listen or read, rate how curious they feel, decide whether to spend a token and see the resolution.",
+    "note": "Durations from the task design. Stages without a figure (fixation crosses and resolution) are not drawn with one.",
+    "known": "in each trial the person rates from 1 to 7 and decides whether to spend a token to see the answer.",
+    "next": "what an MRI scan is and how it looks at the brain."
+  },
+  "brain": {
+    "title": "Where we looked and where we did not",
+    "lede": "A generic brain that shows no results. It shows what we planned to look at, what we used to check the task picks up signal, and which zone the scanner measured poorly.",
+    "legend": "Legend",
+    "view": "View",
+    "layer": "Show",
+    "pilot": "Pilot",
+    "cortex": "Cortex",
+    "inside": "See inside",
+    "table": "View as table",
+    "tableCaption": "Regions in the analysis. Coverage: atlas voxels inside the measured zone, out of all atlas voxels.",
+    "colRegion": "Region",
+    "colRole": "Role in the analysis",
+    "col00": "Coverage pilot 00",
+    "col01": "Coverage pilot 01",
+    "views": {
+      "lat": "Lateral",
+      "med": "Medial",
+      "dor": "Dorsal"
+    },
+    "layers": {
+      "a": "What we planned",
+      "b": "Checks",
+      "c": "What was not seen"
+    },
+    "pilots": {
+      "00": "Pilot 00",
+      "01": "Pilot 01"
+    },
+    "legends": {
+      "plan": "Region planned in advance",
+      "aud": "Auditory check",
+      "vis": "Visual check",
+      "fade": "Fainter, fewer voxels measured",
+      "stripe": "Stripes: low band (z −60 to −45 mm), the whole brain was measured at 59.6 % in pilot 00 and 54.0 % in pilot 01",
+      "rest": "Rest of the brain"
+    },
+    "tip": {
+      "plan": "planned in advance",
+      "aud": "auditory control",
+      "vis": "visual control",
+      "stem": "lower part, poorly measured",
+      "left": "left",
+      "right": "right",
+      "of": "of",
+      "vox": "voxels measured"
+    },
+    "noGl": "Your browser cannot draw the 3D brain. The table below has the same information.",
+    "steps": [
+      {
+        "view": "lat",
+        "layer": "a",
+        "title": "What we planned to look at",
+        "text": "Eight regions were named in the study proposal, written before we saw the data, because of their link to curiosity and reward. Some sit deep inside the brain: turn on “See inside” to see them under the cortex."
+      },
+      {
+        "view": "lat",
+        "layer": "b",
+        "title": "How we check the task works",
+        "text": "We expected music to activate auditory cortex and trivia visual cortex. They check that the task picks up signal. In pilot 00 music did not activate it under our model; we use these regions as a check, not to draw conclusions."
+      },
+      {
+        "view": "med",
+        "layer": "c",
+        "title": "What the scanner did not see well",
+        "text": "The lower part of the brain was only half measured: in the striped band (4.5 to 6 cm below the centre of the brain) a little over half was measured. The brainstem is there, which carries signals between brain and body, and two small reward areas (ventral tegmental area and substantia nigra). We do not draw them: we could not analyse them."
+      }
+    ],
+    "glHelp": "3D brain. Drag or use the arrow keys to rotate it.",
+    "caveat": "Coverage: of the voxels (small cubes) the atlas assigns to the region, how many have enough signal to be analysed. † = under half. One person per pilot. This map shows no curiosity effects.",
+    "credit": "Mesh: SPM12. Atlas: Neuromorphometrics, Inc. (OASIS data), CC BY-NC licence."
+  },
+  "bridge": {
+    "texts": [
+      "Before the data, the why: what we asked and whom.",
+      "With the goal clear, here is what one trial looked like, second by second.",
+      "Before the results, the map: where we looked and where we did not.",
+      "Before you fully believe it, here is why this is not definitive proof.",
+      "Want to check it yourself? Go deeper has the method, the figures and the code."
+    ],
+    "cta": "Go deeper"
+  },
+  "lesson": {
+    "labels": {
+      "known": "You now know",
+      "next": "Next"
+    },
+    "why": {
+      "nav": "The context",
+      "title": "Why study curiosity?",
+      "lede": "Almost everyone has wanted an answer before getting it. We want to know whether the brain leaves a measurable trace of that curiosity.",
+      "items": [
+        {
+          "h": "A gap that asks to be closed",
+          "t": "One theory explains curiosity as a gap between what you know and what you want to know. The more you notice the gap, the more you want to close it."
+        },
+        {
+          "h": "Information as a reward",
+          "t": "Some studies suggest the brain can treat information like a reward, using parts of the reward circuit, although results do not always agree. Our study wants to put that idea to the test."
+        },
+        {
+          "h": "What is still missing",
+          "t": "We do not know whether different kinds of curiosity share something, or whether each looks different in the brain."
+        }
+      ],
+      "fig": {
+        "label": "Sketch: a gap between what you know and what you want to know",
+        "know": "What I know",
+        "want": "What I want to know",
+        "gap": "gap"
+      },
+      "known": "curiosity can be seen as an information gap, and the brain may treat it as a reward.",
+      "next": "what we want to achieve with this study."
+    },
+    "goal": {
+      "title": "What we want to achieve",
+      "lede": "We look for a trace of curiosity in the brain: something that repeats even when the stimulus changes. We try it with two pilots, small tests with one person each, which cannot yet confirm the study’s idea.",
+      "items": [
+        {
+          "h": "Two different tasks",
+          "t": "We use music and trivia questions. If something shows up in both, it is not due to just one of the stimuli."
+        },
+        {
+          "h": "What we compare",
+          "t": "Each participant rates their curiosity from 1 to 7 and decides whether to spend a token, which lets them see the answer. We compare trials of high and low curiosity, not trials with a stimulus against trials without one."
+        },
+        {
+          "h": "The answer, up front",
+          "t": "Can this design detect curiosity? Not yet. One pilot showed something shared by both tasks, but it is not enough to conclude. Here is why."
+        }
+      ],
+      "fig": {
+        "label": "Sketch: music and trivia, with what they share in the middle",
+        "music": "Music",
+        "trivia": "Trivia",
+        "shared": "Shared"
+      },
+      "known": "we look for a trace shared by music and trivia, using small tests.",
+      "next": "what one trial looked like, second by second."
+    },
+    "scanner": {
+      "title": "What is functional MRI (fMRI)?",
+      "lede": "It is a very slow camera that does not see neurons. It sees changes in the blood reaching each part of the brain.",
+      "items": [
+        {
+          "h": "Blood, not dopamine",
+          "t": "When a region works harder, it receives more oxygenated blood. The scanner detects that change, the BOLD signal (blood oxygen level). It does not measure dopamine or tell which neurons fire."
+        },
+        {
+          "h": "Pictures and voxels",
+          "t": "The brain is divided into small cubes, the voxels. Every 0.704 seconds the scanner takes a 3D picture of all of them: a volume."
+        },
+        {
+          "h": "A delayed response",
+          "t": "The blood response arrives a few seconds late, like thunder after lightning. That is why the analysis must be told when each trial started."
+        }
+      ],
+      "fig": {
+        "label": "Sketch, not data: the blood signal arrives after the stimulus",
+        "event": "Stimulus",
+        "delay": "delay",
+        "signal": "BOLD signal",
+        "time": "Time"
+      },
+      "known": "the scanner measures blood, in small cubes called voxels, with a delay.",
+      "next": "how to read the brain images you are about to see."
+    },
+    "read": {
+      "title": "How to read what you will see",
+      "lede": "Before the 3D brain, four rules so you do not read too much into it.",
+      "items": [
+        {
+          "h": "It is a template brain",
+          "t": "The drawing uses an average brain, not the brain of anyone in the study."
+        },
+        {
+          "h": "What it shows",
+          "t": "It shows no results. It shows three things: which regions we planned in advance, which regions we used to check the task picks up signal, and which zone the scanner measured poorly."
+        },
+        {
+          "h": "Two pilots, two people",
+          "t": "Two pilots are two people, and the measured zone differs in each."
+        },
+        {
+          "h": "What it does not prove",
+          "t": "It does not prove a curiosity area. No curiosity effect appears in both pilots and in the three ways we tried to describe the event duration."
+        }
+      ],
+      "known": "the 3D view is a map of where we looked, on a template brain, with no results.",
+      "next": "where we looked and what was left out."
+    }
+  }
+}

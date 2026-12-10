@@ -1,0 +1,46 @@
+[
+  {
+    "claim": "RS43",
+    "shown": "music preview 10 s"
+  },
+  {
+    "claim": "RS43",
+    "shown": "trivia category 2 s + question 8 s"
+  },
+  {
+    "claim": "RS43",
+    "shown": "rating 4 s"
+  },
+  {
+    "claim": "RS43",
+    "shown": "token 3 s"
+  },
+  {
+    "claim": "RS3",
+    "shown": "59.6 % and 54.0 %"
+  },
+  {
+    "claim": "QB2",
+    "shown": "accumbens 24/46"
+  },
+  {
+    "claim": "QB2",
+    "shown": "1/46 (pilot 01)"
+  },
+  {
+    "claim": "QB2",
+    "shown": "amygdala 69/93 and 15/93"
+  },
+  {
+    "claim": "QB2",
+    "shown": "brainstem 264/869 and 401/869"
+  },
+  {
+    "claim": "QB2",
+    "shown": "caudate 325/332 and 284/332"
+  },
+  {
+    "claim": "QB2",
+    "shown": "putamen 379/414 and 338/414"
+  }
+]

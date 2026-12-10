@@ -1,0 +1,289 @@
+---
+import '../styles/limits.css';
+import { es, en } from '../i18n/parts/limits';
+const t = Astro.currentLocale === 'en' ? en : es;
+
+// Punto k del histograma: columna y altura en la pila. Orden fijo (sin Math.random) para que
+// el estado sin JavaScript y el servidor coincidan. Forma ilustrativa: ninguna cifra real.
+let seed = 7;
+const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+const stacks = new Array(13).fill(0);
+const dots = Array.from({ length: 40 }, () => {
+  const b = Math.min(12, Math.max(0, Math.floor(((rnd() + rnd() + rnd() + rnd()) / 4) * 13)));
+  return { x: 20 + b * 30, y: 128 - 6 - stacks[b]++ * 13 };
+});
+
+const lm = (kind: 'music' | 'trivia', h: number) => ({ kind, h });
+const original = [5, 4, 5, 3, 4, 2, 1, 3, 1, 2].map((h, i) => lm(i < 5 ? 'music' : 'trivia', h));
+const shuffled = [5, 4, 5, 3, 4, 2, 1, 3, 1, 2].map((h, i) =>
+  lm(['trivia', 'music', 'trivia', 'trivia', 'music', 'music', 'trivia', 'music', 'trivia', 'music'][i] as 'music' | 'trivia', h),
+);
+const kindText = { music: t.music, trivia: t.trivia };
+---
+
+<section id="limites" class="limits" aria-labelledby="lim-t">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" class="limits__defs">
+    <defs>
+      <symbol id="lim-slice" viewBox="0 0 120 80">
+        <ellipse cx="60" cy="40" rx="52" ry="34" />
+        <line x1="60" y1="8" x2="60" y2="72" />
+        <path d="M18 44c10-14 16 8 26-6s14 6 22-8" fill="none" />
+        <circle cx="86" cy="28" r="6" stroke-dasharray="3 3" fill="none" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="limits__inner">
+    <p class="limits__kicker">{t.kicker}</p>
+    <h2 id="lim-t">{t.title}</h2>
+    <p class="limits__lede">{t.lede}</p>
+    <p class="limits__legend">
+      <b>{t.legend}</b>
+      <span><span class="dot dot--music"></span>{t.music}</span>
+      <span><span class="dot dot--trivia"></span>{t.trivia}</span>
+      <span><span class="dot dot--shared"></span>{t.shared}</span>
+    </p>
+
+    <!-- 1 · El azar -->
+    <article class="lim lim--azar" aria-labelledby="lim-azar">
+      <div class="lim__text">
+        <p class="lim__step">{t.step(1)}</p>
+        <h3 id="lim-azar">{t.azar.title}</h3>
+        <p class="lim__q">{t.azar.question}</p>
+        <p class="lim__ctl js-only">
+          <button type="button" class="btn btn--primary" data-act="shuffle">{t.azar.shuffle}</button>
+          <button type="button" class="btn btn--ghost" data-act="reset">{t.azar.reset}</button>
+        </p>
+        <p class="lim__hint js-only">{t.azar.key}</p>
+        <p class="lim__see"><b>{t.see}</b> {t.azar.see}</p>
+      </div>
+      <div class="lim__fig">
+        <p class="lim__cap">{t.azar.rowOriginal}</p>
+        <ol class="lm-row">
+          {original.map((c) => <li class="lm" data-kind={c.kind} style={`--h:${c.h}`}><span>{kindText[c.kind]}</span></li>)}
+        </ol>
+        <p class="lim__cap">{t.azar.rowShuffled}</p>
+        <ol class="lm-row lm-row--shuffled" data-music={t.music} data-trivia={t.trivia}>
+          {shuffled.map((c) => <li class="lm" data-kind={c.kind} style={`--h:${c.h}`}><span>{kindText[c.kind]}</span></li>)}
+        </ol>
+        <p class="lim__cap">{t.azar.histogram}</p>
+        <svg class="hist" viewBox="0 0 400 140" role="img" aria-label={`${t.azar.histogram} (${t.schematic})`}>
+          <line x1="8" y1="130" x2="392" y2="130" class="hist__axis" />
+          {dots.map((d) => <circle class="hist__dot" cx={d.x} cy={d.y} r="6" />)}
+        </svg>
+        <p class="lim__axis"><span>{t.azar.low}</span><span>{t.azar.high}</span></p>
+        <p class="lim__schem">
+          {t.schematic}
+          <output class="azar__count js-only" data-label={t.azar.count} aria-live="polite"></output>
+        </p>
+      </div>
+    </article>
+
+    <!-- 2 · La ficha (solo CSS: radios + :has) -->
+    <article class="lim lim--ficha" aria-labelledby="lim-ficha">
+      <div class="lim__text">
+        <p class="lim__step">{t.step(2)}</p>
+        <h3 id="lim-ficha">{t.ficha.title}</h3>
+        <p class="lim__q">{t.ficha.question}</p>
+        <fieldset class="lim__opts">
+          <legend>{t.ficha.legend}</legend>
+          <label class="opt"><input type="radio" name="lim-ficha" value="with" />{t.ficha.with}</label>
+          <label class="opt"><input type="radio" name="lim-ficha" value="without" checked />{t.ficha.without}</label>
+        </fieldset>
+        <p class="lim__see"><b>{t.see}</b> {t.ficha.see}</p>
+      </div>
+      <div class="lim__fig lim__fig--2">
+        <figure class="lcard lcard--with">
+          <svg viewBox="0 0 150 60" aria-hidden="true" class="ico">
+            <circle cx="24" cy="18" r="9" /><path d="M8 54c0-14 8-20 16-20s16 6 16 20" />
+            <circle cx="100" cy="30" r="18" />
+          </svg>
+          <p class="lcard__lab">{t.ficha.spends}</p>
+          <p class="lcard__sub">{t.ficha.signal}</p>
+          <div class="sig"><span class="sig__fill"></span><span class="sig__strip"></span></div>
+          <figcaption>{t.ficha.withCap}</figcaption>
+          <p class="lcard__name">{t.ficha.with}</p>
+        </figure>
+        <figure class="lcard lcard--without">
+          <svg viewBox="0 0 150 60" aria-hidden="true" class="ico">
+            <circle cx="24" cy="18" r="9" /><path d="M8 54c0-14 8-20 16-20s16 6 16 20" />
+            <circle cx="100" cy="30" r="18" stroke-dasharray="4 4" />
+          </svg>
+          <p class="lcard__lab">{t.ficha.noToken}</p>
+          <p class="lcard__sub">{t.ficha.signal}</p>
+          <div class="sig"><span class="sig__fill"></span><span class="sig__gap"></span></div>
+          <figcaption>{t.ficha.withoutCap}</figcaption>
+          <p class="lcard__name">{t.ficha.without}</p>
+        </figure>
+        <p class="lim__schem">{t.schematic}</p>
+      </div>
+    </article>
+
+    <!-- 3 · El movimiento (range nativo; JS marca la tarjeta) -->
+    <article class="lim lim--mov" aria-labelledby="lim-mov" data-state="0">
+      <div class="lim__text">
+        <p class="lim__step">{t.step(3)}</p>
+        <h3 id="lim-mov">{t.mov.title}</h3>
+        <p class="lim__q">{t.mov.question}</p>
+        <label class="lim__range js-only">
+          <span>{t.mov.label}</span>
+          <input type="range" min="0" max="2" step="1" value="0" />
+          <span class="lim__axis"><span>{t.mov.min}</span><span>{t.mov.max}</span></span>
+        </label>
+        <p class="lim__see"><b>{t.see}</b> {t.mov.see}</p>
+      </div>
+      <div class="lim__fig lim__fig--3">
+        {
+          [
+            { s: '0', n: t.mov.still, c: t.mov.stillCap, copies: [0] },
+            { s: '1', n: t.mov.some, c: t.mov.someCap, copies: [3, 0] },
+            { s: '2', n: t.mov.lots, c: t.mov.lotsCap, copies: [12, 9, 6, 3, 0] },
+          ].map((k) => (
+            <figure class="lcard lcard--slice" data-s={k.s}>
+              <svg viewBox="0 0 140 80" aria-hidden="true" class="slice">
+                {k.copies.map((dx, i) => (
+                  <use href="#lim-slice" x={dx} y="0" width="120" height="80" class={i === k.copies.length - 1 ? 'slice__top' : 'slice__ghost'} />
+                ))}
+              </svg>
+              <figcaption><b>{k.n}</b> {k.c}</figcaption>
+            </figure>
+          ))
+        }
+        <p class="lim__schem">{t.schematic}</p>
+      </div>
+    </article>
+
+    <!-- 4 · La diana (botones; JS marca la tarjeta) -->
+    <article class="lim lim--diana" aria-labelledby="lim-diana" data-state="before">
+      <div class="lim__text">
+        <p class="lim__step">{t.step(4)}</p>
+        <h3 id="lim-diana">{t.diana.title}</h3>
+        <p class="lim__q">{t.diana.question}</p>
+        <p class="lim__ctl js-only">
+          <button type="button" class="btn btn--primary" data-state="after" aria-pressed="false">{t.diana.draw}</button>
+          <button type="button" class="btn btn--ghost" data-state="before" aria-pressed="true">{t.diana.remove}</button>
+          <button type="button" class="btn btn--ghost" data-state="fixed" aria-pressed="false">{t.diana.fix}</button>
+        </p>
+        <p class="lim__see"><b>{t.see}</b> {t.diana.see}</p>
+      </div>
+      <div class="lim__fig lim__fig--3">
+        {
+          [
+            { s: 'before', n: t.diana.before, c: t.diana.beforeCap, tx: 0, ty: 0, arrow: [170, 20, 120, 50] },
+            { s: 'after', n: t.diana.after, c: t.diana.afterCap, tx: 120, ty: 50, arrow: [170, 20, 120, 50] },
+            { s: 'fixed', n: t.diana.fixed, c: t.diana.fixedCap, tx: 60, ty: 55, arrow: [200, 20, 150, 38] },
+          ].map((k) => (
+            <figure class="lcard lcard--dart" data-s={k.s}>
+              <svg viewBox="0 0 220 80" aria-hidden="true" class="dart">
+                {k.tx > 0 && (
+                  <g class="dart__target">
+                    <circle cx={k.tx} cy={k.ty} r="26" /><circle cx={k.tx} cy={k.ty} r="16" /><circle cx={k.tx} cy={k.ty} r="6" />
+                  </g>
+                )}
+                <line x1={k.arrow[0]} y1={k.arrow[1]} x2={k.arrow[2]} y2={k.arrow[3]} class="dart__shaft" />
+                <circle cx={k.arrow[2]} cy={k.arrow[3]} r="3" class="dart__tip" />
+              </svg>
+              <figcaption><b>{k.n}</b> {k.c}</figcaption>
+            </figure>
+          ))
+        }
+        <p class="lim__schem">{t.schematic}</p>
+      </div>
+    </article>
+
+    <!-- 5 · El pastel (solo CSS: casilla + :has) -->
+    <article class="lim lim--pastel" aria-labelledby="lim-pastel">
+      <div class="lim__text">
+        <p class="lim__step">{t.step(5)}</p>
+        <h3 id="lim-pastel">{t.pastel.title}</h3>
+        <p class="lim__q">{t.pastel.question}</p>
+        <label class="opt opt--check"><input type="checkbox" name="lim-pastel" />{t.pastel.more}</label>
+        <p class="lim__see"><b>{t.see}</b> {t.pastel.see}</p>
+      </div>
+      <div class="lim__fig lim__fig--2">
+        <figure class="lcard lcard--two">
+          <svg viewBox="0 0 240 110" aria-hidden="true" class="cake">
+            <ellipse cx="120" cy="82" rx="90" ry="20" /><rect x="30" y="52" width="180" height="30" class="cake__side" />
+            <ellipse cx="120" cy="52" rx="90" ry="20" class="cake__top" />
+            <circle cx="95" cy="52" r="7" class="spoon" /><circle cx="135" cy="48" r="7" class="spoon" />
+            <text x="70" y="32" text-anchor="middle">{t.pastel.pilot} 00</text>
+            <text x="160" y="22" text-anchor="middle">{t.pastel.pilot} 01</text>
+            <text x="170" y="56" class="cake__q">?</text>
+          </svg>
+          <figcaption><b>{t.pastel.twoCap}</b> {t.pastel.twoText}</figcaption>
+        </figure>
+        <figure class="lcard lcard--many">
+          <svg viewBox="0 0 240 110" aria-hidden="true" class="cake">
+            <ellipse cx="120" cy="82" rx="90" ry="20" /><rect x="30" y="52" width="180" height="30" class="cake__side" />
+            <ellipse cx="120" cy="52" rx="90" ry="20" class="cake__top" />
+            {[[70, 50], [95, 56], [120, 46], [145, 58], [170, 50], [100, 44], [150, 46]].map(([x, y]) => <circle cx={x} cy={y} r="7" class="spoon" />)}
+          </svg>
+          <figcaption><b>{t.pastel.manyCap}</b> {t.pastel.manyText}</figcaption>
+        </figure>
+        <p class="lim__schem">{t.schematic}</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('#limites');
+  if (root) {
+    root.classList.add('js');
+
+    // 1 · azar
+    const azar = root.querySelector<HTMLElement>('.lim--azar')!;
+    const dots = [...azar.querySelectorAll<SVGElement>('.hist__dot')];
+    const row = azar.querySelector<HTMLElement>('.lm-row--shuffled')!;
+    const cards = [...row.querySelectorAll<HTMLElement>('.lm')];
+    const out = azar.querySelector<HTMLOutputElement>('.azar__count')!;
+    const kinds = ['music', 'music', 'music', 'music', 'music', 'trivia', 'trivia', 'trivia', 'trivia', 'trivia'];
+    let n = 0;
+    const paint = (order: string[]) =>
+      cards.forEach((c, i) => {
+        c.dataset.kind = order[i];
+        c.firstElementChild!.textContent = row.dataset[order[i]] ?? '';
+      });
+    const render = () => {
+      dots.forEach((d, i) => d.classList.toggle('on', i < n));
+      out.textContent = `${out.dataset.label}: ${n}`;
+    };
+    const shuffle = () => {
+      const o = [...kinds];
+      for (let i = o.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [o[i], o[j]] = [o[j], o[i]];
+      }
+      paint(o);
+      n = Math.min(dots.length, n + 1);
+      render();
+    };
+    const reset = () => {
+      n = 0;
+      paint(kinds);
+      render();
+    };
+    reset();
+    azar.querySelector('[data-act="shuffle"]')!.addEventListener('click', shuffle);
+    azar.querySelector('[data-act="reset"]')!.addEventListener('click', reset);
+    azar.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'b' && !e.ctrlKey && !e.metaKey && !e.altKey) shuffle();
+    });
+
+    // 3 · movimiento
+    const mov = root.querySelector<HTMLElement>('.lim--mov')!;
+    mov.querySelector('input')!.addEventListener('input', (e) => {
+      mov.dataset.state = (e.target as HTMLInputElement).value;
+    });
+
+    // 4 · diana
+    const diana = root.querySelector<HTMLElement>('.lim--diana')!;
+    const btns = [...diana.querySelectorAll<HTMLButtonElement>('button[data-state]')];
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        diana.dataset.state = b.dataset.state;
+        btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      }),
+    );
+  }
+</script>

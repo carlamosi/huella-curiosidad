@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import Hero from '../components/Hero.astro';
+import Lesson from '../components/Lesson.astro';
+import Experiment from '../components/Experiment.astro';
+import Brain from '../components/Brain.astro';
+import Bridge from '../components/Bridge.astro';
+import Limits from '../components/Limits.astro';
+---
+
+<Page>
+  <Hero />
+  <Bridge n={0} from="dark" to="paper" />
+  <Lesson k="why" id="contexto" />
+  <Lesson k="goal" id="objetivo" nav="contexto" />
+  <Bridge n={1} from="paper" to="paper" />
+  <Experiment />
+  <Lesson k="scanner" id="resonancia" nav="experimento" />
+  <Lesson k="read" id="leer" nav="cerebro" />
+  <Bridge n={2} from="paper" to="dark" />
+  <Brain />
+  <Bridge n={3} from="dark" to="paper" />
+  <Limits />
+</Page>

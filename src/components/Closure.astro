@@ -1,0 +1,11 @@
+---
+import { getMessages } from '../i18n';
+interface Props { known: string; next: string }
+const { known, next } = Astro.props;
+const l = getMessages(Astro.currentLocale).lesson.labels;
+---
+
+<p class="ctx__close">
+  <span><strong>{l.known}:</strong> {known}</span>
+  <span><strong>{l.next}:</strong> {next}</span>
+</p>

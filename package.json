@@ -1,0 +1,43 @@
+{
+  "name": "curiosity-signature-web",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@11.4.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "claims": "node scripts/check-claims.mjs",
+    "predev": "pnpm tokens",
+    "dev": "astro dev",
+    "prebuild": "pnpm tokens && pnpm claims",
+    "build": "astro build",
+    "preview": "astro preview --port 4322",
+    "check": "astro check",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "lhci": "lhci autorun",
+    "lhci:mobile": "lhci autorun --config=lighthouserc.mobile.json",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/svelte": "9.1.6",
+    "astro": "7.4.14",
+    "svelte": "5.60.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource/open-sauce-one": "5.3.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.2",
+    "modern-web-guidance": "1.0.3",
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2",
+    "prettier-plugin-svelte": "4.2.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

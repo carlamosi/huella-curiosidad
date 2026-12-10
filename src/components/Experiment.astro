@@ -1,0 +1,68 @@
+---
+import { getMessages } from '../i18n';
+import Closure from './Closure.astro';
+const m = getMessages(Astro.currentLocale);
+const e = m.experiment;
+---
+
+<section id="experimento" class="exp" aria-labelledby="exp-t">
+  <div class="exp__inner">
+    <h2 id="exp-t">{e.title}</h2>
+    <p class="exp__lede">{e.lede}</p>
+
+    <fieldset class="predict">
+      <legend>{e.predictLegend}</legend>
+      <p class="predict__hint">{e.predictHint}</p>
+      <div class="predict__opts">
+        {
+          [5, 10, 20].map((n) => (
+            <label class="tile">
+              <input type="radio" name="predict" value={n} />
+              <span>{n} s</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="predict__reveal" role="status">
+        <span class="predict__yes">{e.yes}</span>
+        <span class="predict__no">{e.no}</span>
+      </p>
+    </fieldset>
+
+    <div class="lanes" tabindex="0" role="group" aria-label={e.axis}>
+      <div class="lane">
+        <p class="lane__name"><span class="dot dot--music"></span>{e.music}</p>
+        <ol class="bars">
+          <li class="bar bar--music bar--answer" style="--s:10">{e.preview}</li>
+          <li class="bar bar--rate" style="--s:4">{e.rate}</li>
+          <li class="bar bar--rate" style="--s:3">{e.token}</li>
+          <li class="bar bar--none" style="--s:4">{e.resolution}</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <p class="lane__name"><span class="dot dot--trivia"></span>{e.trivia}</p>
+        <ol class="bars">
+          <li class="bar bar--trivia" style="--s:2">{e.category}</li>
+          <li class="bar bar--trivia" style="--s:8">{e.question}</li>
+          <li class="bar bar--rate" style="--s:4">{e.rate}</li>
+          <li class="bar bar--rate" style="--s:3">{e.token}</li>
+          <li class="bar bar--none" style="--s:4">{e.resolution}</li>
+        </ol>
+      </div>
+      <div class="axis" aria-hidden="true"><span>0 s</span><span>10 s</span><span>20 s</span></div>
+    </div>
+
+    <div class="exp__cards">
+      <div class="exp__card exp__card--grey">
+        <h3>{e.scanTitle}</h3>
+        <p>{e.scanText}</p>
+      </div>
+      <div class="exp__card">
+        <h3>{e.doTitle}</h3>
+        <p>{e.doText}</p>
+      </div>
+    </div>
+    <p class="exp__note">{e.note}</p>
+    <Closure known={e.known} next={e.next} />
+  </div>
+</section>

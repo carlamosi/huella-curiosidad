@@ -1,0 +1,47 @@
+---
+import { getMessages } from '../i18n';
+import questions from '../data/questions.json';
+const locale = Astro.currentLocale === 'en' ? 'en' : 'es';
+const m = getMessages(locale);
+const h = m.hero;
+const triviaQ = questions[4][locale]; // distinta de la primera pregunta de «Mide tu curiosidad»
+---
+
+<section class="hero scene-dark">
+  <!-- Decorativo (dirección C): campos de color muy desenfocados. Azul música, naranja trivia, verde compartido. -->
+  <div class="hero__fields" aria-hidden="true">
+    <span class="field field--music"></span>
+    <span class="field field--trivia"></span>
+    <span class="field field--shared"></span>
+  </div>
+
+  <div class="hero__text">
+    <h1>{m.headline}</h1>
+    <p class="hero__lede">{m.lede}</p>
+    <a class="btn btn--primary" href="#contexto">{h.cta}</a>
+  </div>
+
+  <ul class="cards">
+    <li class="card card--dark card--music">
+      <p class="card__tag"><span class="dot dot--music"></span>{h.music.name}</p>
+      <svg viewBox="0 0 280 56" width="280" height="56" aria-hidden="true" focusable="false">
+        <g stroke="#4F74FF" stroke-width="3" stroke-linecap="round">
+          <path
+            d="M6 28v0M20 20v16M34 10v36M48 18v20M62 6v44M76 16v24M90 22v12M104 12v32M118 4v48M132 14v28M146 20v16M160 8v40M174 16v24M188 24v8M202 12v32M216 18v20M230 8v40M244 20v16M258 26v4"
+          ></path>
+        </g>
+      </svg>
+      <p class="card__body">{h.music.text}</p>
+    </li>
+    <li class="card card--dark card--shared">
+      <p class="card__tag"><span class="dot dot--shared"></span>{h.shared.name}</p>
+      <p class="card__title">{h.shared.title}</p>
+      <p class="card__note">{h.shared.text}</p>
+    </li>
+    <li class="card card--dark card--trivia">
+      <p class="card__tag"><span class="dot dot--trivia"></span>{h.trivia.name}</p>
+      <p class="card__title">{triviaQ}</p>
+      <p class="card__body">{h.trivia.text}</p>
+    </li>
+  </ul>
+</section>

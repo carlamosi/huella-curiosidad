@@ -1,0 +1,64 @@
+@import './tokens.generated.css';
+@import './fonts.css';
+
+:root {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --focus: #1f4fe0;
+  --margin: 24px;
+}
+@media (min-width: 900px) {
+  :root {
+    --margin: 96px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.5 var(--font-body); /* cuerpo 18/27, nunca menos de 1 rem */
+  -webkit-font-smoothing: antialiased;
+}
+h1 {
+  font-size: clamp(2.25rem, 7vw, 5.25rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+p {
+  max-width: 68ch;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: var(--margin);
+  top: 8px;
+  background: var(--paper);
+  padding: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

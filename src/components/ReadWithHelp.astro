@@ -1,0 +1,194 @@
+---
+import '../styles/read.css';
+import { es, en } from '../i18n/parts/read';
+import type { Evidence } from '../i18n/parts/read';
+
+const t = Astro.currentLocale === 'en' ? en : es;
+const a = t.article;
+const termIds = Object.keys(t.terms) as (keyof typeof t.terms)[];
+const figIds = Object.keys(t.figures) as (keyof typeof t.figures)[];
+
+// Marcador de evidencia: lleno / medio / vacío (la forma lo dice, no el color).
+const mark: Record<Evidence, { d?: string; dash?: string }> = {
+  full: { d: 'M9 2a7 7 0 1 0 0 14a7 7 0 1 0 0-14z' },
+  half: { d: 'M9 2a7 7 0 0 0 0 14z' },
+  none: { dash: '3 3' },
+};
+
+// Histograma de puntos apilados: esquema de forma, sin datos.
+const cols = [1, 2, 3, 5, 7, 8, 7, 5, 3, 2, 1];
+const dots = cols.flatMap((n, c) => Array.from({ length: n }, (_, r) => ({ x: 42 + c * 28, y: 87 - r * 9 })));
+---
+
+<section class="rd la" aria-labelledby="rd-t">
+  <header class="rd__head">
+    <p class="rd__kicker">{t.kicker}</p>
+    <h1 id="rd-t">{t.title}</h1>
+    <p class="rd__lede">{t.lede}</p>
+    <p><a class="rd__back" href={t.backHref}>{t.back}</a></p>
+  </header>
+
+  <div class="rd__cols">
+    <article class="rd__text" aria-label={a.label}>
+      <p class="rd__tag">{a.tag} <span class="rd__badge">{t.verify}</span></p>
+      <h2 class="rd__h">{a.heading}</h2>
+      {
+        a.paragraphs.map((p) => (
+          <p>
+            {p.map((x) => {
+              if (typeof x === 'string') return x;
+              if ('term' in x) {
+                const k = x.term as keyof typeof t.terms;
+                return (
+                  <span class="tw">
+                    <input class="sr" type="radio" name="sel" id={`r-${k}`} aria-describedby={`tip-${k}`} />
+                    <label class="term" for={`r-${k}`}>{t.terms[k].label}</label>
+                    <span class="tip" role="tooltip" id={`tip-${k}`}>
+                      {t.terms[k].short} <span class="rd__badge">{t.verify}</span>
+                    </span>
+                  </span>
+                );
+              }
+              const f = t.figures[x.fig as keyof typeof t.figures];
+              return (
+                <span class="tw">
+                  <input class="sr" type="radio" name="sel" id={`r-${x.fig}`} />
+                  <label class="fg" for={`r-${x.fig}`}>{f.label} <span aria-hidden="true">&#8599;</span></label>
+                </span>
+              );
+            })}
+          </p>
+        ))
+      }
+
+      <figure class="rd__chart">
+        <svg width="420" height="101" viewBox="0 0 420 101" role="img" aria-label={a.chartLabel}>
+          <line x1="0" y1="93" x2="420" y2="93" stroke="var(--neg-2)" stroke-width="2" />
+          {dots.map((d) => <circle cx={d.x} cy={d.y} r="4" fill="var(--neg-1)" stroke="var(--neg-2)" stroke-width="2" />)}
+          <circle cx="154" cy="33" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" />
+          <line x1="280" y1="2" x2="280" y2="93" stroke="var(--ink)" stroke-width="3" />
+        </svg>
+        <figcaption>{a.chartNote}</figcaption>
+      </figure>
+
+      <p>{a.limits} <span class="rd__badge">{t.draft}</span></p>
+    </article>
+
+    <aside class="rd__panel" aria-live="polite" aria-label={t.panel.label}>
+      <div class="rd__empty">
+        <b>{t.panel.emptyTitle}</b>
+        <p>{t.panel.emptyText}</p>
+        <p class="rd__keys">
+          {t.panel.keys.map(([k, v]) => <><kbd>{k}</kbd> {v}. </>)}
+        </p>
+      </div>
+
+      {
+        termIds.map((k) => (
+          <div class={`rd__item p-${k}`}>
+            <span class="rd__cap">{t.panel.glossary}</span>
+            <b class="rd__name">{t.terms[k].label}</b>
+            <p>{t.terms[k].short} <span class="rd__badge">{t.verify}</span></p>
+            <p class="rd__daily"><b>{t.panel.daily}: </b>{t.terms[k].daily} <span class="rd__badge">{t.verify}</span></p>
+          </div>
+        ))
+      }
+      {
+        figIds.map((k) => {
+          const f = t.figures[k];
+          const m = mark[f.evidence];
+          return (
+            <div class={`rd__item p-${k}`}>
+              <span class="rd__cap">{t.panel.figure}</span>
+              <b class="rd__name">{f.label}</b>
+              <dl>
+                <dt>{t.panel.id}</dt>
+                <dd>{f.claim} <span class="rd__badge">{t.verify}</span></dd>
+                <dt>{t.panel.evidence}</dt>
+                <dd>
+                  <svg class="rd__mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                    <circle cx="9" cy="9" r="7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray={m.dash} />
+                    {m.d && <path d={m.d} fill="var(--ink)" />}
+                  </svg>
+                  {t.evidence[f.evidence]} <span class="rd__badge">{t.verify}</span>
+                </dd>
+                <dt>{t.panel.script}</dt>
+                <dd><code>{f.script}</code> <span class="rd__badge">{t.verify}</span></dd>
+                <dt>{t.panel.output}</dt>
+                <dd><code>{f.output}</code> <span class="rd__badge">{t.verify}</span></dd>
+                <dt>{t.panel.limit}</dt>
+                <dd><span class="rd__badge">{f.limit}</span></dd>
+              </dl>
+              <p class="rd__note">{t.panel.placeholder}</p>
+            </div>
+          );
+        })
+      }
+    </aside>
+  </div>
+
+  <section class="rd__origin" aria-labelledby="rd-o">
+    <h2 id="rd-o">{t.origin.title}</h2>
+    <p class="rd__lede">{t.origin.lede}</p>
+    <table>
+      <caption class="sr-only">{t.origin.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t.origin.cols.fig}</th>
+          <th scope="col">{t.origin.cols.id}</th>
+          <th scope="col">{t.origin.cols.script}</th>
+          <th scope="col">{t.origin.cols.evidence}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          figIds.map((k) => {
+            const f = t.figures[k];
+            const m = mark[f.evidence];
+            return (
+              <tr>
+                <th scope="row">{f.label}</th>
+                <td>{f.claim}</td>
+                <td><code>{f.script}</code></td>
+                <td>
+                  <span class="rd__ev">
+                    <svg class="rd__mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                      <circle cx="9" cy="9" r="7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray={m.dash} />
+                      {m.d && <path d={m.d} fill="var(--ink)" />}
+                    </svg>
+                    {t.evidence[f.evidence]}
+                  </span>
+                </td>
+              </tr>
+            );
+          })
+        }
+        <tr class="rd__none">
+          <th scope="row">{t.origin.fig3}</th>
+          <td>{t.origin.unassigned}</td>
+          <td>{t.origin.noScript} <span class="rd__badge">{t.verify}</span></td>
+          <td>
+            <span class="rd__ev">
+              <svg class="rd__mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <circle cx="9" cy="9" r="7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3" />
+              </svg>
+              {t.evidence.none}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>
+
+<script>
+  // Esc deja el panel: quita la elección y suelta el foco del término.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const root = document.querySelector('.rd');
+    const on = root?.querySelector<HTMLInputElement>('input[name="sel"]:checked');
+    if (on) on.checked = false;
+    const f = document.activeElement;
+    if (f instanceof HTMLInputElement && f.name === 'sel') f.blur();
+  });
+</script>

@@ -1,0 +1,17 @@
+---
+import { getMessages } from '../i18n';
+interface Props {
+  n: 0 | 1 | 2 | 3 | 4;
+  from: 'dark' | 'paper';
+  to: 'dark' | 'paper';
+}
+const { n, from, to } = Astro.props;
+const m = getMessages(Astro.currentLocale);
+const en = Astro.currentLocale === 'en';
+---
+
+<div class={`bridge bridge--${from}-${to}`}>
+  <p class="bridge__text">{m.bridge.texts[n]}</p>
+  {n === 4 && <a class="btn btn--primary bridge__cta" href={en ? '/en/profundiza/' : '/profundiza/'}>{m.bridge.cta}</a>}
+  <span class="bridge__line" aria-hidden="true"></span>
+</div>

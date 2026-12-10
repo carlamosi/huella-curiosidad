@@ -1,0 +1,57 @@
+[
+  {
+    "id": "q03",
+    "category": {
+      "de": "Essen & Trinken",
+      "es": "Comida y bebida",
+      "en": "Food & Drink"
+    },
+    "de": "Was wird weißem Zucker hinzugefügt, um braunen Zucker herzustellen?",
+    "es": "¿Qué se añade al azúcar blanco para obtener azúcar moreno?",
+    "en": "What is added to white sugar to make brown sugar?"
+  },
+  {
+    "id": "q23",
+    "category": {
+      "de": "Geografie",
+      "es": "Geografía",
+      "en": "Geography"
+    },
+    "de": "Wie heißt die größte Insel der Welt?",
+    "es": "¿Cómo se llama la isla más grande del mundo?",
+    "en": "What is the name of the largest island in the world?"
+  },
+  {
+    "id": "q56",
+    "category": {
+      "de": "Tiere",
+      "es": "Animales",
+      "en": "Animals"
+    },
+    "de": "Welche Farbe hat das Blut eines Oktopus?",
+    "es": "¿De qué color es la sangre de un pulpo?",
+    "en": "What colour is an octopus's blood?"
+  },
+  {
+    "id": "q66",
+    "category": {
+      "de": "Tiere",
+      "es": "Animales",
+      "en": "Animals"
+    },
+    "de": "Welches Tier kann nur fressen, wenn sein Kopf nach unten zeigt?",
+    "es": "¿Qué animal solo puede comer con la cabeza hacia abajo?",
+    "en": "Which animal can only eat when its head is pointing downward?"
+  },
+  {
+    "id": "q76",
+    "category": {
+      "de": "Wissenschaft",
+      "es": "Ciencia",
+      "en": "Science"
+    },
+    "de": "Welcher Planet hat an seinem Nordpol eine sechseckige Wolkenformation?",
+    "es": "¿Qué planeta tiene una formación de nubes hexagonal en su polo norte?",
+    "en": "Which planet has a hexagonal cloud formation at its north pole?"
+  }
+]

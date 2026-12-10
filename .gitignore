@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.astro/
+assets/audio/
+test-results/
+playwright-report/
+.lighthouseci/
+.lighthouseci-mobile/
+
+# Working notes (Spanish, session hand-offs); not part of the public repo
+docs/internal/
+logs/
+*.log
+.DS_Store
+.env
+.env.*
+
+.claude/
+
+# Local only: drafts, editor hooks and unused data without a source in the claims ledger
+_drafts/
+content/
+scripts/hooks/
+tests/unit/hooks.test.ts
+src/data/brain-values.json
+src/data/brain-schematic.json

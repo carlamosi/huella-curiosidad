@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import '../styles/tokens-system.css';
+import '../styles/components.css';
+import '../styles/scroll.css';
+import '../styles/motion.css';
+import Nav from '../components/Nav.astro';
+import { getMessages } from '../i18n';
+const m = getMessages(Astro.currentLocale);
+const sub: Record<string, string> = { metodo: 'Método', lee: 'Lee con ayuda', method: 'Method', read: 'Read with help' };
+const last = Astro.url.pathname.split('/').filter(Boolean).pop() ?? '';
+const section = Astro.url.pathname.includes('/profundiza') ? (sub[last] ?? m.nav.deeper) : '';
+const pageTitle = section ? `${section} · ${m.title}` : m.title;
+---
+
+<!doctype html>
+<html lang={m.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={m.lede} />
+    <link
+      rel="preload"
+      href="/fonts/open-sauce-one-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>{pageTitle}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={m.lede} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {m.skip}
+    </a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{m.footer}</p>
+    </footer>
+    <script>
+      import '../scripts/glossary';
+    </script>
+    <script>
+      // Luz del cristal: sigue al puntero sobre cada superficie.
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.addEventListener('pointermove', (e) => {
+          const g = (e.target as Element).closest<HTMLElement>('.glass, .card--dark');
+          if (!g) return;
+          const r = g.getBoundingClientRect();
+          g.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          g.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+/* Tokens del sistema que el kit de las figuras no define: forma, espacio, elevación, movimiento,
+   cristal, escenas oscuras y foco. Los colores siguen en tokens.generated.css; aquí no hay colores nuevos.
+   Contrastes medidos (WCAG): ver BRAND_SYSTEM.md. */
+:root {
+  /* Forma */
+  --r-sm: 0.75rem;
+  --r-md: 1.125rem; /* fichas de escala */
+  --r-lg: 1.625rem; /* tarjetas pequeñas */
+  --r-xl: 2rem; /* tarjetas y cristal */
+  --r-2xl: 3rem; /* campos de color */
+  --r-pill: 999px;
+
+  /* Espacio (base 4 px) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-12: 3rem;
+  --s-18: 4.5rem;
+  --s-24: 6rem;
+  --s-30: 7.5rem;
+
+  /* Elevación */
+  --e-1: 0 6px 24px rgba(27, 29, 34, 0.1);
+  --e-2: 0 24px 60px rgba(27, 29, 34, 0.14);
+  --e-dark: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+  /* Movimiento: solo transform y opacity */
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Línea de controles (WCAG 1.4.11, ≥ 3:1) en lugar de --hair, que solo separa */
+  --ui-line: var(--neg-2);
+
+  /* Escenas oscuras (hero, «Mide tu curiosidad», 3D) */
+  --on-dark: #ffffff;
+  --on-dark-2: var(--neg-1);
+  --glass-dark-bg: rgba(255, 255, 255, 0.08);
+  --glass-dark-border: rgba(255, 255, 255, 0.16);
+  --focus-dark: #ffffff;
+}

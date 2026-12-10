@@ -1,0 +1,116 @@
+---
+import '../styles/profundiza.css';
+import { es, en } from '../i18n/parts/profundiza';
+const t = (Astro.currentLocale === 'en' ? en : es).index;
+const heights = [8, 12, 16, 20, 24];
+const opts = ['all', 'ent', 'com', 'cit'] as const;
+
+// Medidor de zoom: n barras llenas; 'all' rayado; 'out' punteado. Esquema, no dato.
+const bars = (z: number | 'out' | 'all') =>
+  heights.map((h, i) => ({
+    x: i * 28,
+    y: 24 - h,
+    h,
+    kind: z === 'all' ? 'hatch' : z === 'out' ? 'dash' : i < z ? 'full' : 'empty',
+  }));
+---
+
+<section class="pf pi" aria-labelledby="pi-t">
+  <div class="pf__inner">
+    <a class="pf__back" href={t.backHref}>&larr; {t.back}</a>
+    <h1 id="pi-t">{t.h1}</h1>
+    <p class="pf__lede">{t.lede}</p>
+
+    <!-- Patrón de rayado compartido por todos los medidores -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        <pattern id="pf-hz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="#FFFFFF"></rect>
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#5B616B" stroke-width="2"></line>
+        </pattern>
+      </defs>
+    </svg>
+
+    <fieldset class="pi__seek">
+      <legend>{t.seek}</legend>
+      {
+        opts.map((k, i) => (
+          <label class="pi__chip">
+            <input type="radio" name="pi-seek" value={k} checked={i === 0} />
+            <span>{t.seekOpts[k]}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <ul class="pi__cards">
+      {
+        t.cards.map((c) => {
+          const cls = `pi__card ${c.kinds.map((k) => `k-${k}`).join(' ')} is-${c.status}`;
+          const meter = (
+            <span class="pi__zoom">
+              <svg width="112" height="22" viewBox="0 0 140 28" role="img" aria-label={t.zoomLabel(c.zoom)}>
+                {bars(c.zoom).map((b) => (
+                  <rect
+                    class={`z-${b.kind}`}
+                    x={b.x}
+                    y={b.y}
+                    width="22"
+                    height={b.h}
+                    rx="4"
+                  />
+                ))}
+              </svg>
+              <span aria-hidden="true">{t.zoomShort(c.zoom)}</span>
+            </span>
+          );
+          const body = (
+            <>
+              {meter}
+              <b class="pi__q">{c.q}</b>
+              <span class="pi__text">
+                {c.text}
+                {c.tag && <span class="tbd"> {c.tag}</span>}
+              </span>
+              <span class="pi__cta">
+                <span>{c.cta}</span>
+                {c.href ? <span aria-hidden="true">&rarr;</span> : <span class="pi__soon">{c.status === 'soon' ? t.soon : ''}</span>}
+              </span>
+            </>
+          );
+          return (
+            <li>
+              {c.href ? (
+                <a class={cls} href={c.href}>
+                  {body}
+                </a>
+              ) : (
+                <div class={cls} aria-disabled="true">
+                  {body}
+                </div>
+              )}
+            </li>
+          );
+        })
+      }
+      <li class="pi__empty">
+        <b>{t.empty}</b>
+        <span>{t.emptyText}</span>
+        <ul>
+          {
+            t.emptyList.map((x) => (
+              <li>
+                <span class="tbd">[POR REDACTAR]</span> {x}
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+    </ul>
+
+    <p class="pi__key">
+      <b>{t.legend}:</b>
+      <span>{t.legendFull}</span> · <span>{t.legendAll}</span> · <span>{t.legendOut}</span> · <span>{t.legendNote}</span>
+    </p>
+  </div>
+</section>

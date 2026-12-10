@@ -1,0 +1,61 @@
+/* Efectos de scroll: mejora progresiva. Solo opacity y transform/translate.
+   Sin soporte o con movimiento reducido el contenido se ve entero y quieto. */
+@supports ((animation-timeline: view()) and (animation-range: entry 0% entry 50%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Entrada: cada bloque sube y aparece una vez, al entrar en pantalla. */
+    .exp h2,
+    .exp__lede,
+    .exp .predict,
+    .exp__card,
+    .brain__step,
+    .lim h2,
+    .lim__step,
+    .pi__cards > *,
+    .rd__head,
+    .rd__cols > *,
+    .mt__panels {
+      animation: rise both cubic-bezier(0.23, 1, 0.32, 1);
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    /* Las dos pistas del ensayo entran escalonadas. */
+    .lane:nth-child(2) {
+      animation-range: entry 10% entry 50%;
+    }
+    .lane {
+      animation: rise both cubic-bezier(0.23, 1, 0.32, 1);
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    /* Portada: los campos de color se alejan despacio al bajar. */
+    .hero .field {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    /* Escena del cerebro: el cerebro respira un poco con el scroll de la sección. */
+    .brain__stage {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 -6rem;
+    opacity: 0.6;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+}

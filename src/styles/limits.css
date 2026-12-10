@@ -1,0 +1,450 @@
+/* Acto 5 · Límites (escena papel). Solo transform y opacity se animan.
+   Sin JavaScript: se ve el estado final de cada analogía y los controles de JS se ocultan. */
+.limits {
+  padding: var(--s-24, 6rem) var(--margin) var(--s-30, 7.5rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.limits__defs {
+  position: absolute;
+}
+.limits__inner {
+  max-width: 78rem;
+  margin: 0 auto;
+}
+.limits:not(.js) .js-only {
+  display: none;
+}
+.limits__kicker {
+  margin: 0 0 var(--s-2);
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.limits h2 {
+  max-width: 44rem;
+  margin: 0 0 var(--s-3);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.limits__lede {
+  max-width: 44rem;
+  margin: 0 0 var(--s-6);
+  font-size: 1.375rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.limits__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-6);
+  margin: 0 0 var(--s-12);
+  max-width: none;
+  font-size: 1rem;
+}
+.limits__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* ---------- Cada límite ---------- */
+.lim {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: var(--s-12);
+  margin: 0 0 var(--s-8);
+  padding: var(--s-12);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-xl);
+}
+.lim__step {
+  margin: 0 0 var(--s-2);
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.lim h3 {
+  margin: 0 0 var(--s-4);
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.lim__q {
+  margin: 0 0 var(--s-6);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.lim__ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-2);
+}
+.lim__hint {
+  margin: 0 0 var(--s-6);
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.lim__see {
+  margin: var(--s-6) 0 0;
+  padding: var(--s-4) var(--s-6);
+  border-radius: var(--r-md);
+  background: var(--null);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.lim__todo {
+  margin-top: var(--s-3);
+  font-weight: 600;
+}
+.lim__fig {
+  min-width: 0;
+}
+.lim__cap {
+  margin: var(--s-4) 0 var(--s-2);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.lim__cap:first-child {
+  margin-top: 0;
+}
+.lim__axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  max-width: none;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.lim__schem {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--s-3) 0 0;
+  max-width: none;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--ink-2);
+}
+.lim__fig--2,
+.lim__fig--3 {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+.lim__fig--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lim__fig--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lim__fig--2 .lim__schem,
+.lim__fig--3 .lim__schem {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+/* ---------- Controles nativos ---------- */
+.lim__opts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.lim__opts legend {
+  width: 100%;
+  margin: 0 0 var(--s-2);
+  padding: 0;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.opt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: 0 var(--s-6);
+  border: 2px solid var(--ui-line);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.opt input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.opt:has(input:checked) {
+  border-color: var(--ink);
+}
+.opt:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.lim__range {
+  display: grid;
+  gap: var(--s-2);
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.lim__range input {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--ink);
+}
+
+/* ---------- Tarjetas ---------- */
+.lcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-4);
+  border: 2px solid var(--hair);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.lcard figcaption {
+  margin-top: auto;
+}
+.lcard p {
+  margin: 0;
+}
+.lcard__lab {
+  font-size: 1rem;
+  text-align: center;
+}
+.lcard__sub {
+  color: var(--ink-2);
+}
+.lcard__name {
+  font-weight: 700;
+}
+.ico,
+.slice,
+.dart,
+.cake {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.ico {
+  max-width: 11rem;
+  margin: 0 auto;
+}
+
+/* Tarjeta elegida: borde Ink (el color queda para la tarea). Solo con JS o :has. */
+.limits.js .lim--mov[data-state='0'] [data-s='0'],
+.limits.js .lim--mov[data-state='1'] [data-s='1'],
+.limits.js .lim--mov[data-state='2'] [data-s='2'],
+.limits.js .lim--diana[data-state='before'] [data-s='before'],
+.limits.js .lim--diana[data-state='after'] [data-s='after'],
+.limits.js .lim--diana[data-state='fixed'] [data-s='fixed'] {
+  border-color: var(--ink);
+}
+@supports selector(:has(a)) {
+  .lim--ficha:has(input[value='with']:checked) .lcard--with,
+  .lim--ficha:has(input[value='without']:checked) .lcard--without,
+  .lim--pastel:not(:has(input:checked)) .lcard--two,
+  .lim--pastel:has(input:checked) .lcard--many {
+    border-color: var(--ink);
+  }
+}
+
+/* 1 · Etiquetas y barras */
+.lm-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lm {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--paper);
+}
+.lm span {
+  display: block;
+  padding: var(--s-1) 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+.lm[data-kind='music'] span {
+  background: var(--music-edge);
+  color: #fff;
+}
+.lm[data-kind='trivia'] span {
+  background: var(--trivia);
+  color: var(--ink);
+}
+.lm::after {
+  content: '';
+  align-self: center;
+  width: 40%;
+  height: calc(var(--h) * 0.75rem);
+  margin: var(--s-2) 0;
+  background: var(--neg-3);
+  border-radius: 2px;
+}
+
+/* 1 · Histograma */
+.hist {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+}
+.hist__axis {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.hist__dot {
+  fill: var(--neg-1);
+  stroke: var(--neg-3);
+  stroke-width: 1.5;
+}
+.limits.js .hist__dot {
+  opacity: 0;
+  transform: translateY(-28px);
+  transition:
+    transform var(--dur-2, 300ms) var(--ease),
+    opacity var(--dur-2, 300ms) var(--ease);
+}
+.limits.js .hist__dot.on {
+  opacity: 1;
+  transform: none;
+}
+.azar__count {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* 2 · Ficha: barra de señal */
+.sig {
+  display: flex;
+  height: 1.75rem;
+  margin: var(--s-2) 0;
+}
+.sig__fill {
+  flex: 0 0 60%;
+  background: var(--music-edge);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+}
+.sig__strip,
+.sig__gap {
+  flex: 1;
+  border: 2px solid var(--ink);
+  border-left: 0;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.sig__strip {
+  background: repeating-linear-gradient(135deg, var(--paper) 0 4px, var(--neg-2) 4px 6px);
+}
+.sig__gap {
+  border-style: dashed;
+  border-left: 0;
+  background: var(--paper);
+}
+
+/* 3 · Corte de cerebro y copias */
+.slice use {
+  fill: var(--null);
+}
+.slice__ghost {
+  opacity: 0.5;
+}
+.lcard--slice .slice use {
+  stroke: var(--ink);
+}
+
+/* 4 · Diana */
+.dart__target circle {
+  stroke: var(--ink);
+}
+.dart__shaft {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.dart__tip {
+  fill: var(--ink);
+}
+.limits.js .dart__target {
+  transition: opacity var(--dur-2, 300ms) var(--ease);
+}
+
+/* 5 · Pastel */
+.cake ellipse,
+.cake rect {
+  fill: var(--null);
+}
+.cake__side {
+  stroke: none;
+}
+.cake__top {
+  fill: var(--paper);
+}
+.cake .spoon {
+  fill: var(--ink);
+  stroke: none;
+}
+.cake text {
+  fill: var(--ink);
+  stroke: none;
+  font: 600 10px var(--font-body);
+}
+.cake .cake__q {
+  font-size: 22px;
+}
+
+@media (max-width: 1100px) {
+  .lim {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .limits.js .hist__dot {
+    transform: none;
+    transition: opacity 120ms linear;
+  }
+}
+
+@media (max-width: 719px) {
+  .lim {
+    padding: var(--s-6) var(--s-4);
+    gap: var(--s-6);
+  }
+  .lim__fig--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lm-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (hover: none) {
+  .lim__hint {
+    display: none; /* atajo de teclado: no aplica en táctil */
+  }
+}

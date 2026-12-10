@@ -1,0 +1,173 @@
+---
+import { getMessages } from '../i18n';
+import data from '../data/brain-regions.json';
+const m = getMessages(Astro.currentLocale);
+const b = m.brain;
+const en = Astro.currentLocale === 'en';
+const viewKeys = ['lat', 'med', 'dor'] as const;
+const layerKeys = ['a', 'b', 'c'] as const;
+const pct = (c?: number[]) => (c ? `${c[0]}/${c[1]} (${Math.round((100 * c[0]) / c[1])} %)${c[0] / c[1] < 0.5 ? ' †' : ''}` : '–');
+const rows = data.groups.map((g) => ({
+  name: en ? g.en : g.es,
+  role: b.tip[g.role as 'plan' | 'aud' | 'vis' | 'stem'],
+  c0: pct(g.cov?.['00']),
+  c1: pct(g.cov?.['01']),
+}));
+---
+
+<section id="cerebro" class="brain scene-dark" data-layer="a" data-tip={JSON.stringify(b.tip)} aria-labelledby="brain-t">
+  <div class="brain__inner">
+    <header class="brain__head">
+      <h2 id="brain-t">{b.title}</h2>
+      <p class="brain__lede">{b.lede}</p>
+    </header>
+    <div class="brain__scene">
+
+      <div class="brain__stage">
+        <p class="brain__nogl">{b.noGl}</p>
+        <div class="brain__tip" hidden aria-hidden="true"></div>
+        <canvas class="brain__gl" tabindex="0" role="group" aria-label={b.glHelp}></canvas>
+        <ul class="brain__legend glass glass--dark" aria-label={b.legend}>
+          <li class="lg lg-a"><span class="dot dot--plan"></span><b>{b.legends.plan}</b></li>
+          <li class="lg lg-b"><span class="dot dot--music"></span><b>{b.legends.aud}</b></li>
+          <li class="lg lg-b"><span class="dot dot--trivia"></span><b>{b.legends.vis}</b></li>
+          <li class="lg lg-c"><span class="dot dot--fade"></span><b>{b.legends.fade}</b></li>
+          <li class="lg lg-c"><span class="dot dot--stripe"></span><b>{b.legends.stripe}</b></li>
+          <li class="lg lg-all"><span class="dot dot--dim"></span><b>{b.legends.rest}</b></li>
+        </ul>
+      </div>
+
+      <div class="brain__dock glass glass--dark">
+        <fieldset class="brain__group">
+          <legend>{b.view}</legend>
+          {
+            viewKeys.map((k, i) => (
+              <label class="tile">
+                <input type="radio" name="brain-view" value={k} checked={i === 0} />
+                <span>{b.views[k]}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <fieldset class="brain__group">
+          <legend>{b.layer}</legend>
+          {
+            layerKeys.map((k, i) => (
+              <label class="tile">
+                <input type="radio" name="brain-layer" value={k} checked={i === 0} />
+                <span>{b.layers[k]}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <fieldset class="brain__group">
+          <legend>{b.pilot}</legend>
+          {
+            (['00', '01'] as const).map((k, i) => (
+              <label class="tile">
+                <input type="radio" name="brain-pilot" value={k} checked={i === 0} />
+                <span>{b.pilots[k]}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <fieldset class="brain__group">
+          <legend>{b.cortex}</legend>
+          <label class="tile">
+            <input type="checkbox" name="brain-inside" checked />
+            <span>{b.inside}</span>
+          </label>
+        </fieldset>
+        <button type="button" class="btn btn--ghost brain__tablebtn" aria-expanded="false" aria-controls="brain-table">
+          {b.table}
+        </button>
+      </div>
+
+      <div id="brain-table" class="brain__table" role="region" aria-label={b.tableCaption} tabindex="0" hidden>
+        <table>
+          <caption>{b.tableCaption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{b.colRegion}</th><th scope="col">{b.colRole}</th>
+              <th scope="col">{b.col00}</th><th scope="col">{b.col01}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><th scope="row">{r.name}</th><td>{r.role}</td><td>{r.c0}</td><td>{r.c1}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="brain__caveat">{b.caveat} {b.credit}</p>
+    </div>
+
+    <ol class="brain__steps">
+      {
+        b.steps.map((s, i) => (
+          <li class="brain__step" data-view={s.view} data-layer={s.layer} tabindex="0" aria-current={i === 0 ? 'step' : undefined}>
+            <span class="brain__badge" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import '../scripts/brain-gl';
+  const root = document.querySelector<HTMLElement>('#cerebro');
+  if (root) {
+    const steps = [...root.querySelectorAll<HTMLElement>('.brain__step')];
+    // Cambiar un control desde un paso lanza el mismo evento que un clic, para que el visor lo oiga.
+    const choose = (name: string, v: string) => {
+      const r = root.querySelector<HTMLInputElement>(`input[name="${name}"][value="${v}"]`);
+      if (r && !r.checked) {
+        r.checked = true;
+        r.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    };
+    const mark = (el: HTMLElement) => {
+      steps.forEach((s) => s.removeAttribute('aria-current'));
+      el.setAttribute('aria-current', 'step');
+    };
+    const go = (el: HTMLElement) => {
+      mark(el);
+      choose('brain-view', el.dataset.view ?? 'lat');
+      choose('brain-layer', el.dataset.layer ?? 'a');
+    };
+    let manual = false;
+    root.querySelectorAll('input[name="brain-view"], input[name="brain-layer"]').forEach((i) =>
+      i.addEventListener('change', (e) => e.isTrusted && (manual = true)),
+    );
+    const io = new IntersectionObserver(
+      (es) => {
+        for (const e of es) {
+          if (!e.isIntersecting) continue;
+          go(e.target as HTMLElement);
+          manual = false;
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    steps.forEach((s) => io.observe(s));
+    steps.forEach((s) =>
+      s.addEventListener('focus', () => {
+        mark(s);
+        if (!manual) go(s);
+      }),
+    );
+    const btn = root.querySelector<HTMLButtonElement>('.brain__tablebtn');
+    const table = root.querySelector<HTMLElement>('#brain-table');
+    btn?.addEventListener('click', () => {
+      if (!table) return;
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      table.hidden = open;
+    });
+  }
+</script>

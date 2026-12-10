@@ -1,0 +1,20 @@
+/* GENERADO por scripts/build-tokens.mjs desde manuscript/figures/figstyle_tokens.json. No editar. */
+:root {
+  --paper: #FFFFFF;
+  --ink: #1B1D22;
+  --ink-2: #5B616B;
+  --hair: #D9DCE1;
+  --null: #E3E6EA;
+  --music: #4F74FF;
+  --music-edge: #1F4FE0;
+  --trivia: #FF8F2E;
+  --trivia-edge: #E56A00;
+  --shared: #1FC896;
+  --shared-edge: #009B72;
+  --neg-1: #C9CED6;
+  --neg-2: #8A93A0;
+  --neg-3: #3B424D;
+  --leading-headline: 1.18;
+  --leading-note: 1.35;
+  --font-body: "Open Sauce One", "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+}

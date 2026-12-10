@@ -1,0 +1,74 @@
+---
+import { getMessages } from '../i18n';
+const m = getMessages(Astro.currentLocale);
+const en = Astro.currentLocale === 'en';
+const home = en ? '/en/' : '/';
+const path = Astro.url.pathname;
+const deeperPage = path.includes('/profundiza');
+const base = deeperPage ? home : '';
+const slugs: Record<string, string> = { lee: 'read', metodo: 'method', read: 'lee', method: 'metodo' };
+const swap = (p: string) => p.replace(/\/(lee|metodo|read|method)\/?$/, (_m, x) => '/' + slugs[x] + '/');
+const esHref = deeperPage ? swap(path.replace(/^\/en/, '')) : '/';
+const enHref = deeperPage ? '/en' + swap(path.replace(/^\/en/, '')) : '/en/';
+---
+
+<header class="nav">
+  <nav class="nav__bar glass" aria-label={m.nav.label}>
+    <a class="nav__home" href={home} aria-current={deeperPage ? undefined : 'page'}>{m.nav.home}</a>
+    <a class="nav__link" href={base + '#contexto'}>{m.nav.context}</a>
+    <a class="nav__link" href={base + '#experimento'}>{m.nav.experiment}</a>
+    <a class="nav__link" href={base + '#cerebro'}>{m.nav.brain}</a>
+    <a class="nav__link" href={base + '#limites'}>{m.nav.limits}</a>
+    <span class="nav__sep" aria-hidden="true"></span>
+    {
+      en ? (
+        <a class="nav__lang" href={esHref} hreflang="es" lang="es" aria-label={`ES, ${m.nav.es}`}>
+          ES
+        </a>
+      ) : (
+        <span class="nav__lang nav__lang--on" lang="es" aria-label={`ES, ${m.nav.es}`} aria-current="true">
+          ES
+        </span>
+      )
+    }
+    {
+      en ? (
+        <span class="nav__lang nav__lang--on" lang="en" aria-label={`EN, ${m.nav.en}`} aria-current="true">
+          EN
+        </span>
+      ) : (
+        <a class="nav__lang" href={enHref} hreflang="en" lang="en" aria-label={`EN, ${m.nav.en}`}>
+          EN
+        </a>
+      )
+    }
+  </nav>
+  <div class="nav__progress" aria-hidden="true"></div>
+</header>
+
+<script>
+  // Marca en el menú la sección que se está leyendo (solo en la portada).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav__bar a[href*="#"]')];
+  const home = document.querySelector<HTMLAnchorElement>('.nav__home');
+  if (home?.getAttribute('aria-current') && links.length) {
+    const set = (el: HTMLElement | null) => {
+      [home, ...links].forEach((a) => a.removeAttribute('aria-current'));
+      (el ?? home).setAttribute('aria-current', 'page');
+    };
+    const io = new IntersectionObserver(
+      (es) => {
+        for (const e of es) {
+          if (e.isIntersecting) set(links.find((a) => a.hash === '#' + ((e.target as HTMLElement).dataset.nav ?? e.target.id)) ?? null);
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    links.forEach((a) => {
+      const t = document.getElementById(a.hash.slice(1));
+      if (t) io.observe(t);
+    });
+    document.querySelectorAll('[data-nav]').forEach((s) => io.observe(s));
+    const hero = document.querySelector('.hero');
+    if (hero) new IntersectionObserver((es) => es[0].isIntersecting && set(null), { rootMargin: '-40% 0px -55% 0px' }).observe(hero);
+  }
+</script>

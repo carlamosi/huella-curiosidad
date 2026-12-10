@@ -1,0 +1,271 @@
+{
+  "lang": "es",
+  "title": "La firma neurobiológica de la curiosidad",
+  "headline": "¿Qué pasa en tu cerebro cuando quieres saber?",
+  "lede": "Dos pilotos de resonancia magnética funcional, música y trivia. Resultados exploratorios.",
+  "skip": "Saltar al contenido",
+  "switch": "English",
+  "nav": {
+    "label": "Principal",
+    "home": "Curiosidad",
+    "measure": "Mide tu curiosidad",
+    "es": "Español",
+    "en": "English",
+    "experiment": "El experimento",
+    "brain": "Lo que vimos",
+    "limits": "Límites",
+    "deeper": "Profundiza",
+    "context": "El contexto"
+  },
+  "hero": {
+    "cta": "Empieza por el contexto",
+    "music": {
+      "name": "Música",
+      "text": "Oyes un fragmento y valoras cuánta curiosidad sientes por cómo sigue."
+    },
+    "shared": {
+      "name": "Lo compartido",
+      "title": "¿Qué pasa en el cerebro cuando ocurre en las dos?",
+      "text": "Entrenamos con una tarea y probamos con la otra."
+    },
+    "trivia": {
+      "name": "Trivia",
+      "text": "Lees una pregunta y valoras cuánta curiosidad sientes por la respuesta."
+    }
+  },
+  "measure": {
+    "title": "¿Cuánto quieres saber la respuesta?",
+    "intro": "Una pregunta del estudio. Antes de saber la respuesta, marca cuánta curiosidad te da.",
+    "legend": "Tu curiosidad por esta respuesta, de 1 a 7",
+    "low": "Nada",
+    "high": "Muchísima",
+    "spend": "Gastar una ficha",
+    "keep": "Guardarla",
+    "tokens": "Fichas de prueba",
+    "errorNone": "Falta tu valoración. Elige un número del 1 al 7 y vuelve a intentarlo.",
+    "emptyHint": "Elige un número del 1 al 7 para decidir.",
+    "spent": "Has gastado una ficha.",
+    "kept": "Te la has guardado.",
+    "noTokens": "Ya no te quedan fichas de prueba. Puedes seguir valorando y guardándolas.",
+    "next": "Otra pregunta",
+    "private": "Nada de lo que marcas sale de tu navegador.",
+    "noscript": "Esta pantalla necesita JavaScript para guardar tu decisión. Sin él, puedes marcar un número pero no gastar ni guardar."
+  },
+  "footer": "Sin cookies ni analítica. Estudio exploratorio, sin revisión por pares.",
+  "experiment": {
+    "title": "Esto es lo que hicimos con cada participante",
+    "lede": "Un ensayo dura segundos. Mira cómo se reparte el tiempo en uno de música y en uno de trivia.",
+    "predictLegend": "Antes de ver: ¿cuánto dura la vista previa de la música?",
+    "predictHint": "Elige y verás la respuesta sobre la línea de tiempo.",
+    "yes": "Acertaste. La vista previa de la música dura 10 s.",
+    "no": "La vista previa de la música dura 10 s.",
+    "music": "Música",
+    "trivia": "Trivia",
+    "preview": "Vista previa · 10 s",
+    "category": "2 s",
+    "question": "Pregunta · 8 s",
+    "rate": "Valoras · 4 s",
+    "token": "Ficha · 3 s",
+    "resolution": "Resolución",
+    "axis": "Tiempo en segundos",
+    "scanTitle": "El escáner es un obturador lento",
+    "scanText": "Una resonancia no graba una película. Hace una foto del cerebro tras otra, y por eso un ensayo se mide con muchas fotos, no con una.",
+    "doTitle": "Qué hace la persona en cada tramo",
+    "doText": "Escucha o lee, valora cuánta curiosidad siente, decide si gasta una ficha y ve la resolución.",
+    "note": "Duraciones del diseño de la tarea. Las etapas sin cifra (cruces de fijación y resolución) no se dibujan con una.",
+    "known": "en cada ensayo la persona valora de 1 a 7 y decide si gasta una ficha para ver la respuesta.",
+    "next": "qué es una resonancia y cómo mira el cerebro."
+  },
+  "brain": {
+    "title": "Dónde miramos y dónde no",
+    "lede": "Un cerebro genérico que no muestra resultados. Muestra qué planteamos buscar, con qué comprobamos que la tarea recoge señal y qué zona midió poco el escáner.",
+    "legend": "Leyenda",
+    "view": "Vista",
+    "layer": "Qué ver",
+    "pilot": "Piloto",
+    "cortex": "Corteza",
+    "inside": "Ver por dentro",
+    "table": "Ver como tabla",
+    "tableCaption": "Regiones del análisis. Cobertura: vóxeles del atlas dentro de la zona medida, sobre el total del atlas.",
+    "colRegion": "Región",
+    "colRole": "Papel en el análisis",
+    "col00": "Cobertura piloto 00",
+    "col01": "Cobertura piloto 01",
+    "views": {
+      "lat": "Lateral",
+      "med": "Medial",
+      "dor": "Dorsal"
+    },
+    "layers": {
+      "a": "Lo que planteamos",
+      "b": "Comprobaciones",
+      "c": "Lo que no se vio"
+    },
+    "pilots": {
+      "00": "Piloto 00",
+      "01": "Piloto 01"
+    },
+    "legends": {
+      "plan": "Región planteada de antemano",
+      "aud": "Comprobación auditiva",
+      "vis": "Comprobación visual",
+      "fade": "Más tenue, menos vóxeles medidos",
+      "stripe": "Rayas: franja baja (z de −60 a −45 mm), ahí se midió el 59,6 % del cerebro en el piloto 00 y el 54,0 % en el 01",
+      "rest": "Resto del cerebro"
+    },
+    "tip": {
+      "plan": "planteada de antemano",
+      "aud": "control auditivo",
+      "vis": "control visual",
+      "stem": "parte baja, poco medida",
+      "left": "izquierda",
+      "right": "derecha",
+      "of": "de",
+      "vox": "vóxeles medidos"
+    },
+    "noGl": "Tu navegador no puede dibujar el cerebro en 3D. La tabla de abajo tiene la misma información.",
+    "steps": [
+      {
+        "view": "lat",
+        "layer": "a",
+        "title": "Lo que planteamos mirar",
+        "text": "Ocho regiones estaban en la propuesta del estudio, escrita antes de ver los datos, por su relación con la curiosidad y la recompensa. Algunas están dentro del cerebro: activa «Ver por dentro» para verlas bajo la corteza."
+      },
+      {
+        "view": "lat",
+        "layer": "b",
+        "title": "Cómo comprobamos que la tarea funciona",
+        "text": "Esperábamos que la música activara la corteza auditiva y la trivia la visual. Sirven para comprobar que la tarea recoge señal. En el piloto 00 la música no la activó con nuestro modelo; usamos estas regiones como comprobación, no para sacar conclusiones."
+      },
+      {
+        "view": "med",
+        "layer": "c",
+        "title": "Lo que el escáner no vio bien",
+        "text": "La parte baja del cerebro quedó medida a medias: en la franja con rayas (de 4,5 a 6 cm por debajo del centro del cerebro) se midió algo más de la mitad. Ahí están el tronco encefálico, que lleva señales entre cerebro y cuerpo, y dos zonas pequeñas de la recompensa (área tegmental ventral y sustancia negra). No las dibujamos: no pudimos analizarlas."
+      }
+    ],
+    "glHelp": "Cerebro 3D. Arrastra o usa las flechas para girarlo.",
+    "caveat": "Cobertura: de los vóxeles (cubitos) que el atlas asigna a la región, cuántos tienen señal suficiente para analizarse. † = menos de la mitad. Una persona por piloto. Este mapa no muestra efectos de curiosidad.",
+    "credit": "Malla: SPM12. Atlas: Neuromorphometrics, Inc. (datos de OASIS), licencia CC BY-NC."
+  },
+  "bridge": {
+    "texts": [
+      "Antes de los datos, el porqué: qué preguntamos y a quién.",
+      "Con el objetivo claro, veamos cómo fue un ensayo, segundo a segundo.",
+      "Antes de los resultados, el mapa: dónde miramos y dónde no.",
+      "Antes de creerlo del todo, toca ver por qué esto no es una prueba definitiva.",
+      "¿Quieres comprobarlo tú? Profundiza reúne el método, las figuras y el código."
+    ],
+    "cta": "Profundiza"
+  },
+  "lesson": {
+    "labels": {
+      "known": "Ya sabes",
+      "next": "Ahora toca"
+    },
+    "why": {
+      "nav": "El contexto",
+      "title": "¿Por qué estudiar la curiosidad?",
+      "lede": "Casi todos hemos sentido ganas de saber una respuesta antes de tenerla. Queremos saber si el cerebro deja una huella medible de esa curiosidad.",
+      "items": [
+        {
+          "h": "Un hueco que pide cerrarse",
+          "t": "Una teoría explica la curiosidad como un hueco entre lo que sabes y lo que quieres saber. Cuanto más notas el hueco, más ganas tienes de cerrarlo."
+        },
+        {
+          "h": "La información como premio",
+          "t": "Algunos estudios sugieren que el cerebro puede tratar una información como un premio, con zonas del circuito de recompensa, aunque los resultados no siempre coinciden. Es una idea que nuestro estudio quiere poner a prueba."
+        },
+        {
+          "h": "Lo que falta saber",
+          "t": "No sabemos si existe algo común a distintos tipos de curiosidad, o si cada una se ve distinta en el cerebro."
+        }
+      ],
+      "fig": {
+        "label": "Esquema: un hueco entre lo que sabes y lo que quieres saber",
+        "know": "Lo que sé",
+        "want": "Lo que quiero saber",
+        "gap": "hueco"
+      },
+      "known": "la curiosidad se puede ver como un hueco de información, y quizá el cerebro la trate como un premio.",
+      "next": "qué queremos lograr con este estudio."
+    },
+    "goal": {
+      "title": "Qué queremos lograr",
+      "lede": "Buscamos una huella de la curiosidad en el cerebro: algo que se repita aunque cambie el estímulo. Lo probamos con dos pilotos, pruebas pequeñas con una persona cada una, que todavía no sirven para confirmar la idea del estudio.",
+      "items": [
+        {
+          "h": "Dos tareas distintas",
+          "t": "Usamos música y preguntas de trivia. Si algo aparece en las dos, no se debe a uno solo de los estímulos."
+        },
+        {
+          "h": "Qué comparamos",
+          "t": "Cada participante valora su curiosidad de 1 a 7 y decide si gasta una ficha, que sirve para ver la respuesta. Comparamos ensayos de mucha y de poca curiosidad, no ensayos con estímulo frente a sin estímulo."
+        },
+        {
+          "h": "La respuesta, por adelantado",
+          "t": "¿Puede este diseño detectar la curiosidad? Todavía no. Un piloto mostró algo común a las dos tareas, pero no basta para concluir. Te contamos por qué."
+        }
+      ],
+      "fig": {
+        "label": "Esquema: música y trivia, con lo común en medio",
+        "music": "Música",
+        "trivia": "Trivia",
+        "shared": "Lo común"
+      },
+      "known": "buscamos una huella común a música y trivia, con pruebas pequeñas.",
+      "next": "cómo fue un ensayo, segundo a segundo."
+    },
+    "scanner": {
+      "title": "Qué es una resonancia funcional (fMRI)",
+      "lede": "Es una cámara muy lenta que no ve neuronas. Ve cambios en la sangre que llega a cada zona del cerebro.",
+      "items": [
+        {
+          "h": "Sangre, no dopamina",
+          "t": "Cuando una zona trabaja más, recibe más sangre con oxígeno. El escáner detecta ese cambio, la señal BOLD (nivel de oxígeno en la sangre). No mide dopamina ni dice qué neuronas se activan."
+        },
+        {
+          "h": "Fotos y vóxeles",
+          "t": "El cerebro se divide en cubitos, los vóxeles. Cada 0,704 segundos el escáner hace una foto en 3D de todos ellos: un volumen."
+        },
+        {
+          "h": "Una respuesta con retraso",
+          "t": "La respuesta de la sangre llega unos segundos tarde, como el trueno después del relámpago. Por eso hay que decirle al análisis cuándo empezó cada ensayo."
+        }
+      ],
+      "fig": {
+        "label": "Esquema, no son datos: la señal de la sangre llega después del estímulo",
+        "event": "Estímulo",
+        "delay": "retraso",
+        "signal": "Señal BOLD",
+        "time": "Tiempo"
+      },
+      "known": "la resonancia mide sangre, en cubitos llamados vóxeles, y con retraso.",
+      "next": "cómo leer las imágenes del cerebro que vas a ver."
+    },
+    "read": {
+      "title": "Cómo leer lo que verás",
+      "lede": "Antes del cerebro en 3D, cuatro reglas para no leer de más.",
+      "items": [
+        {
+          "h": "Es un cerebro plantilla",
+          "t": "El dibujo usa un cerebro medio, no el de ninguna persona del estudio."
+        },
+        {
+          "h": "Qué muestra",
+          "t": "No muestra resultados. Muestra tres cosas: qué regiones planteamos de antemano, qué regiones usamos para comprobar que la tarea recoge señal y qué zona midió poco el escáner."
+        },
+        {
+          "h": "Dos pilotos, dos personas",
+          "t": "Dos pilotos son dos personas, y la zona medida es distinta en cada una."
+        },
+        {
+          "h": "Lo que no demuestra",
+          "t": "No demuestra una zona de la curiosidad. Ningún efecto de curiosidad aparece en los dos pilotos y en las tres formas de describir la duración del evento que probamos."
+        }
+      ],
+      "known": "el 3D es un mapa de dónde miramos, sobre un cerebro plantilla, sin resultados.",
+      "next": "dónde miramos y qué quedó fuera."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+---
+import { getMessages } from '../i18n';
+import Closure from './Closure.astro';
+import '../styles/context.css';
+interface Props { k: 'why' | 'goal' | 'scanner' | 'read'; id: string; nav?: string }
+const { k, id, nav } = Astro.props;
+const m = getMessages(Astro.currentLocale);
+const c = m.lesson[k];
+const fig = 'fig' in c ? c.fig : undefined;
+---
+
+<section id={id} data-nav={nav} class={`ctx ctx--${k}`} aria-labelledby={`${id}-t`}>
+  <div class="ctx__inner">
+    <h2 id={`${id}-t`}>{c.title}</h2>
+    <p class="ctx__lede">{c.lede}</p>
+    <div class="ctx__body">
+      <ol class="ctx__items">
+        {
+          c.items.map((it, i) => (
+            <li class={`ctx__item ctx__item--${(i % 4) + 1}`}>
+              <h3>{it.h}</h3>
+              <p>{it.t}</p>
+            </li>
+          ))
+        }
+      </ol>
+      {
+        fig && k === 'why' && 'know' in fig && (
+          <svg class="ctx__fig" viewBox="0 0 320 180" role="img" aria-label={fig.label}>
+            <text x="0" y="26" class="ctx__t">{fig.know}</text>
+            <rect x="0" y="36" width="120" height="22" rx="11" fill="var(--ink)" />
+            <text x="0" y="104" class="ctx__t">{fig.want}</text>
+            <rect x="1" y="114" width="318" height="22" rx="11" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 6" />
+            <rect x="0" y="114" width="120" height="22" rx="11" fill="var(--ink)" />
+            <path d="M126 150 h192" stroke="var(--music-edge)" stroke-width="2" />
+            <text x="222" y="172" class="ctx__t ctx__t--m" text-anchor="middle">{fig.gap}</text>
+          </svg>
+        )
+      }
+      {
+        fig && k === 'goal' && 'music' in fig && (
+          <svg class="ctx__fig" viewBox="0 0 320 180" role="img" aria-label={fig.label}>
+            <circle cx="108" cy="84" r="66" fill="var(--music)" />
+            <circle cx="212" cy="84" r="66" fill="var(--trivia)" />
+            <path d="M160 31 a66 66 0 0 1 0 106 a66 66 0 0 1 0-106z" fill="var(--shared)" />
+            <text x="80" y="88" class="ctx__t ctx__t--w" text-anchor="middle">{fig.music}</text>
+            <text x="244" y="88" class="ctx__t" text-anchor="middle">{fig.trivia}</text>
+            <text x="160" y="170" class="ctx__t" text-anchor="middle">{fig.shared}</text>
+            <path d="M160 120 v34" stroke="var(--ink)" stroke-width="1.5" />
+          </svg>
+        )
+      }
+      {
+        fig && k === 'scanner' && 'event' in fig && (
+          <svg class="ctx__fig" viewBox="0 0 320 190" role="img" aria-label={fig.label}>
+            <path d="M20 140 H310" stroke="var(--ink-2)" stroke-width="1.5" />
+            <path d="M40 24 V140" stroke="var(--trivia-edge)" stroke-width="3" />
+            <text x="48" y="22" class="ctx__t">{fig.event}</text>
+            <path d="M40 140 C80 140 90 54 140 50 C190 46 200 130 270 138" fill="none" stroke="var(--music-edge)" stroke-width="3.5" />
+            <path d="M40 156 H140" stroke="var(--ink)" stroke-width="1.5" />
+            <text x="90" y="174" class="ctx__t ctx__t--s" text-anchor="middle">{fig.delay}</text>
+            <text x="210" y="60" class="ctx__t ctx__t--m">{fig.signal}</text>
+            <text x="310" y="160" class="ctx__t ctx__t--s" text-anchor="end">{fig.time}</text>
+          </svg>
+        )
+      }
+    </div>
+    <Closure known={c.known} next={c.next} />
+  </div>
+</section>

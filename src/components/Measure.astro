@@ -1,0 +1,144 @@
+---
+import { getMessages } from '../i18n';
+import questions from '../data/questions.json';
+const locale = Astro.currentLocale === 'en' ? 'en' : 'es';
+const m = getMessages(locale);
+const t = m.measure;
+const list = questions.map((q) => ({ id: q.id, text: q[locale] }));
+const first = list[0];
+const TOKENS = 3; // fichas de práctica: mecánica de la demo, no una cifra del estudio
+---
+
+<section id="medir" class="measure scene-dark" aria-labelledby="medir-t">
+  <div class="measure__field" aria-hidden="true"></div>
+  <div class="measure__card" data-measure data-tokens={TOKENS}>
+    <h2 id="medir-t">{t.title}</h2>
+    <p class="measure__intro">{t.intro}</p>
+
+    <blockquote class="q">
+      <p class="q__text" tabindex="-1" data-q-text>{first.text}</p>
+    </blockquote>
+
+    <form data-form novalidate>
+      <fieldset class="scale">
+        <legend>{t.legend}</legend>
+        <div class="scale__tiles">
+          {
+            [1, 2, 3, 4, 5, 6, 7].map((n) => (
+              <label class="tile">
+                <input type="radio" name="curiosity" value={n} />
+                <span>{n}</span>
+              </label>
+            ))
+          }
+        </div>
+        <div class="scale__ends" aria-hidden="true">
+          <span>{t.low}</span>
+          <span>{t.high}</span>
+        </div>
+      </fieldset>
+
+      <p class="hint" data-hint>{t.emptyHint}</p>
+
+      <div class="actions">
+        <button type="button" class="btn btn--primary" data-spend>{t.spend}</button>
+        <button type="button" class="btn btn--ghost" data-keep>{t.keep}</button>
+      </div>
+
+      <p class="error" role="alert" data-error hidden>{t.errorNone}</p>
+    </form>
+
+    <div class="tokens">
+      <span>{t.tokens}</span>
+      <output data-count aria-live="polite">{TOKENS}</output>
+      <span class="coin" data-coin aria-hidden="true"></span>
+    </div>
+
+    <p class="result" role="status" data-result></p>
+    <button type="button" class="btn btn--ghost" data-next hidden>{t.next}</button>
+
+    <p class="measure__private">{t.private}</p>
+    <noscript><p class="error">{t.noscript}</p></noscript>
+
+    <script type="application/json" data-questions set:html={JSON.stringify(list)} />
+    <script
+      type="application/json"
+      data-strings
+      set:html={JSON.stringify({ spent: t.spent, kept: t.kept, noTokens: t.noTokens, hint: t.emptyHint })}
+    />
+  </div>
+</section>
+
+<script>
+  type Q = { id: string; text: string };
+  const root = document.querySelector<HTMLElement>('[data-measure]');
+  if (root) {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const qs: Q[] = JSON.parse($('[data-questions]').textContent!);
+    const str = JSON.parse($('[data-strings]').textContent!);
+    const radios = [...root.querySelectorAll<HTMLInputElement>('input[name=curiosity]')];
+    const spend = $<HTMLButtonElement>('[data-spend]');
+    const keep = $<HTMLButtonElement>('[data-keep]');
+    const next = $<HTMLButtonElement>('[data-next]');
+    const hint = $('[data-hint]');
+    const err = $('[data-error]');
+    const result = $('[data-result]');
+    const count = $('[data-count]');
+    const coin = $('[data-coin]');
+    let tokens = Number(root.dataset.tokens);
+    let i = 0;
+    let decided = false;
+
+    const rated = () => radios.some((r) => r.checked);
+    const sync = () => {
+      spend.disabled = decided || tokens === 0;
+      keep.disabled = decided;
+      radios.forEach((r) => (r.disabled = decided));
+      hint.hidden = rated() || decided;
+      next.hidden = !decided;
+    };
+
+    radios.forEach((r) =>
+      r.addEventListener('change', () => {
+        err.hidden = true;
+        hint.hidden = true;
+        navigator.vibrate?.(10); // háptico corto si el dispositivo lo tiene
+      }),
+    );
+
+    const decide = (spent: boolean) => {
+      if (!rated()) {
+        err.hidden = false;
+        return;
+      }
+      decided = true;
+      if (spent) {
+        tokens -= 1;
+        count.textContent = String(tokens);
+        coin.classList.remove('is-drop');
+        void coin.offsetWidth; // reinicia la animación si se repite
+        coin.classList.add('is-drop');
+      }
+      result.textContent = (spent ? str.spent : str.kept) + (tokens === 0 ? ' ' + str.noTokens : '');
+      sync();
+      next.focus();
+    };
+    spend.addEventListener('click', () => decide(true));
+    keep.addEventListener('click', () => decide(false));
+    coin.addEventListener('animationend', () => coin.classList.remove('is-drop'));
+
+    next.addEventListener('click', () => {
+      i = (i + 1) % qs.length;
+      const q = qs[i];
+      $('[data-q-text]').textContent = q.text;
+      radios.forEach((r) => (r.checked = false));
+      decided = false;
+      result.textContent = '';
+      err.hidden = true;
+      sync();
+      $('[data-q-text]').focus();
+    });
+
+    sync();
+  }
+</script>
